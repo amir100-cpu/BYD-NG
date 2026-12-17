@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BYD Nigeria | Intelligent Electric Mobility</title>
+<meta name="description" content="Concept site for BYD electric vehicles in Nigeria: Seal, Dolphin and Ti7 DM-p, a configurator, a Naira savings calculator, charging guidance and service in Abuja.">
+<link rel="icon" href="byd-full-256.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<style>
+:root{--ink:#0c1218;--mut:#58656e;--line:#dde2e5;--soft:#f3f5f6;--red:#d6001c;--pad:clamp(1.25rem,5vw,3rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 1rem/1.65 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.skip{position:absolute;left:-999px;background:#fff;padding:.6rem 1rem;z-index:20}.skip:focus{left:0}
+.wrap{max-width:1200px;margin:auto;padding:0 var(--pad)}.narrow{max-width:760px}
+section{padding:5.5rem 0}.lt{background:var(--soft)}
+h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.025em;font-weight:800;margin-bottom:.8rem}
+h3{font-size:1.15rem;margin-bottom:.4rem}
+.lead{color:var(--mut);max-width:44rem;margin-bottom:2rem}
+.cap{font-size:.82rem;color:var(--mut)}
+.narrow p{margin-bottom:1rem;color:var(--mut)}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:auto;padding:0 var(--pad);height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:block;width:100px;height:23px;overflow:hidden;flex:none}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+nav{display:flex;align-items:center;gap:1.3rem}
+nav>a,.dd>a{text-decoration:none;font-size:.88rem;font-weight:500;color:var(--mut);white-space:nowrap}
+nav>a:hover,.dd>a:hover{color:var(--ink)}
+.dd{position:relative}.sub{display:none;position:absolute;top:100%;left:-1rem;padding:.6rem 0;background:#fff;border:1px solid var(--line);min-width:200px}
+.dd:hover .sub,.dd:focus-within .sub{display:block}.sub a{display:block;padding:.45rem 1rem;font-size:.88rem;text-decoration:none}.sub a:hover{background:var(--soft)}
+.btn{display:inline-block;font:inherit;font-size:.92rem;font-weight:600;padding:.8rem 1.4rem;border-radius:4px;background:var(--red);color:#fff!important;border:1.5px solid var(--red);text-decoration:none;cursor:pointer}
+.btn:hover{background:#a80016;border-color:#a80016}
+.btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff!important}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.burger{display:none;width:44px;height:44px;border:1.5px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}
+.burger span,.burger span::before{display:block;width:20px;height:2px;background:var(--ink);margin:auto;position:relative}.burger span::before{content:"";top:-6px;position:absolute;left:0}
+.hero{background:linear-gradient(135deg,#091017,#1a2832);color:#fff;padding:4.5rem 0 5.5rem;overflow:hidden;position:relative}
+.hg{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:center}
+.hero h1{max-width:12ch}.hero p{color:#b8c6cd;max-width:34rem;margin:1.3rem 0 2rem;font-size:1.1rem}
+.hero .btn.ghost{color:#fff!important;border-color:#fff}.hero .btn.ghost:hover{background:#fff;color:var(--ink)!important}
+.hero-car{width:100%}
+.hg{position:relative;z-index:1}
+.sky{position:absolute;left:0;right:0;bottom:8px;height:90px;fill:rgba(255,255,255,.07)}
+.flag{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#008751 33.4%,#fff 33.4% 66.6%,#008751 66.6%)}
+svg{display:block;width:100%;height:auto}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+article{background:#fff;border-top:2px solid var(--ink);padding:1.3rem 0 .5rem}.lt article{background:transparent}
+article p{color:var(--mut);font-size:.96rem}
+.car{background:linear-gradient(#f6f8f9,#e3e8ea);padding:1rem .5rem .6rem;margin-bottom:1rem}.lt .car{background:#fff}
+.car-t{font-weight:600;color:var(--ink);margin-bottom:.5rem}.car .cta{margin-top:1rem}
+.calc{margin-top:3.5rem;background:#fff;border:1px solid var(--line);padding:2rem}
+.calc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem}
+.calc-in{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-content:start}.calc-in .cap{grid-column:1/-1}
+label{display:block;font-size:.84rem;color:var(--mut)}
+input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;border:1px solid #b6c0c4;border-radius:4px;font:inherit;color:var(--ink);background:#fff}
+input[type=range]{padding:0;border:0}
+.big{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:.2rem 0 1rem}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.94rem}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right}
+.scen{width:100%;border-collapse:collapse;margin:1.2rem 0 .8rem;font-size:.88rem}.scen caption{text-align:left;font-weight:600;padding-bottom:.4rem}.scen th,.scen td{text-align:left;padding:.45rem .3rem;border-bottom:1px solid var(--line)}
+.cfg{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:start}
+.stage{background:linear-gradient(#f4f6f7,#dde3e6);padding:1.5rem}.view{display:flex;gap:.5rem;margin-bottom:1rem}
+.opt{font:inherit;font-size:.88rem;padding:.5rem 1rem;border:1.5px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.pw{aspect-ratio:1200/562;background:url(seal-exterior.webp) 55% 59.9%/166.67% auto no-repeat;border-radius:4px}
+.hero-car .pw{box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#prev canvas{display:block;width:100%;height:auto;border-radius:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #8d989e;margin-right:.45rem;vertical-align:-1px}
+.step{margin-bottom:1.3rem}.step h4{font-size:.9rem;margin-bottom:.5rem}.step div{display:flex;gap:.5rem;flex-wrap:wrap}
+.sum{border-top:2px solid var(--ink);padding-top:1.2rem}.sum .cta{margin-top:1rem}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2.5rem 0}
+#locs{list-style:none;padding:0;margin:1rem 0}#locs li{background:#fff;padding:1rem;border-left:3px solid var(--red)}#locs span,#locs em,#locs address{display:block;font-size:.9rem;color:var(--mut);font-style:normal}
+.map{width:100%;min-height:300px;border:0;margin-top:1rem}.loc .map{margin:0;height:100%}
+.faq details{border-bottom:1px solid var(--line);padding:1rem 0}.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--mut);margin-top:.5rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.tick{list-style:none;padding:0}.tick li{padding:.3rem 0}.tick li::before{content:"";display:inline-block;width:.5rem;height:.5rem;background:var(--red);margin-right:.8rem}
+.form{display:grid;gap:1rem;background:var(--soft);padding:2rem}.msg{font-size:.88rem;color:var(--mut)}
+.final{background:#091017;color:#fff;text-align:center}.final .lead{margin-inline:auto;color:#b8c6cd}.final .cta{justify-content:center}.final .btn.ghost{color:#fff!important;border-color:#fff}.final .btn.ghost:hover{background:#fff;color:var(--ink)!important}
+footer{background:#05090d;color:#9fb0b8;padding:3rem 0;font-size:.9rem}footer .wrap{display:grid;gap:1rem}footer .logo{width:120px;height:28px}footer a{color:#fff}
+@media(max-width:1080px){
+.burger{display:block}
+nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:1rem var(--pad);gap:.9rem;max-height:80vh;overflow:auto}
+.nav.open nav{display:flex}.sub{display:block;position:static;border:0;padding:0 0 0 1rem}
+.calc-grid,.cfg,.loc,.split,.hg{grid-template-columns:1fr}
+}
+@media(max-width:560px){.calc-in{grid-template-columns:1fr}section{padding:3.5rem 0}.calc{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="hdr">
+<div class="bar">
+<a class="logo" href="#home" aria-label="BYD Nigeria home"><img src="byd-full-256.webp" alt="BYD" onerror="this.replaceWith('BYD')"></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+<nav id="menu" aria-label="Main">
+<a href="#home">Home</a>
+<div class="dd"><a href="#vehicles">Vehicles</a><div class="sub"><a href="#v-seal">BYD SEAL</a><a href="#v-dolphin">BYD DOLPHIN</a><a href="#v-ti7">BYD TI7 DMP</a><a href="#savings">Savings calculator</a></div></div>
+<a href="#technology">Technology</a>
+<a href="#build">Build Your BYD</a>
+<a href="#charging">Charging</a>
+<a href="#service">Service &amp; Support</a>
+<a href="#about">About</a>
+<a href="#contact">Contact Us</a>
+<a class="btn" href="#vehicles">Explore Vehicles</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section id="home" class="hero">
+<div class="wrap hg"><div class="hero-in">
+<h1>The future of mobility. Built for Nigeria.</h1>
+<p>Discover intelligent electric mobility with BYD. Innovation, performance and technology designed for a new generation of Nigerian drivers.</p>
+<div class="cta"><a class="btn" href="#vehicles">Explore Vehicles</a><a class="btn ghost" href="#build">Build Your BYD</a></div>
+</div>
+<div class="hero-car" id="heroCar"></div></div>
+<svg class="sky" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V76l70-12 60 18 80-30 70 26 90-4V40h14v36h60V52h22v26l70-20 80 16 70-36 90 40 60-10 80 18 90-22 60 12v52Z"/></svg>
+<div class="flag"></div>
+</section>
+<section id="vehicles"><div class="wrap">
+<h2>Choose your BYD</h2>
+<p class="lead">Three models for Nigerian roads. Official specifications and Naira (₦) pricing will be confirmed by BYD Nigeria before launch.</p>
+<div id="cards" class="grid3"></div>
+</div></section>
+<section id="technology" class="lt"><div class="wrap">
+<h2>Technology that moves you</h2>
+<p class="lead">Features vary by model, trim and market. Confirm availability with BYD Nigeria.</p>
+<div class="grid3">
+<article><h3>Blade Battery</h3><p>Long, thin cells arranged like blades pack energy efficiently, with a strong focus on safety and durability.</p></article>
+<article><h3>e-Platform 3.0</h3><p>BYD’s dedicated electric architecture integrates the battery and powertrain for efficient use of space.</p></article>
+<article><h3>Electric powertrain</h3><p>Smooth, instant response and a quiet cabin. The Ti7 DM-p adds plug-in hybrid flexibility for longer journeys.</p></article>
+<article><h3>Intelligent systems</h3><p>A central touchscreen, connected services and voice features bring the cabin together.</p></article>
+<article><h3>Safety technology</h3><p>A strong body structure and active safety systems protect occupants. Equipment differs by model and trim.</p></article>
+<article><h3>Driver assistance</h3><p>Features that help in busy traffic. Availability depends on the model and trim.</p></article>
+</div>
+</div></section>
+<section id="why"><div class="wrap">
+<h2>Electric mobility in Nigeria</h2>
+<p class="lead">From Abuja commutes to Lagos traffic, electric driving changes what a car costs to run and how it feels to drive.</p>
+<div class="grid3">
+<article><h3>Lower running costs</h3><p>Electricity typically costs less per kilometre than petrol, and electric drivetrains have fewer moving parts to service.</p></article>
+<article><h3>Quiet, premium comfort</h3><p>Smooth acceleration and a calm cabin make long hours in traffic easier.</p></article>
+<article><h3>Charge where you park</h3><p>Plan home or workplace charging around your routine and your local power supply.</p></article>
+<article><h3>A cleaner road ahead</h3><p>Electric vehicles produce no tailpipe emissions, helping cities breathe easier.</p></article>
+</div>
+<div id="savings" class="calc">
+<h3>Savings calculator</h3>
+<p class="lead">Compare petrol with charging a BYD. Starting figures are reported Abuja prices for December 2026: petrol at about ₦1,200 per litre and the Band A tariff of ₦209.50 per kWh. Edit anything. These are your assumptions, not BYD figures.</p>
+<div class="calc-grid">
+<div class="calc-in" role="group" aria-label="Savings calculator inputs">
+<label>Petrol price (₦ per litre)<input id="pPetrol" type="number" min="0" step="10" value="1200"><input id="pRange" type="range" min="500" max="2000" step="10" value="1200" aria-label="Petrol price slider"></label>
+<label>Electricity price (₦ per kWh)<input id="pElec" type="number" min="0" step="0.5" value="209.5"></label>
+<label>Distance (km per month)<input id="kmM" type="number" min="0" step="50" value="1200"></label>
+<label>Petrol car economy (km per litre)<input id="eP" type="number" min="1" step="0.5" value="10"></label>
+<label>BYD electricity use (kWh per 100 km)<input id="eE" type="number" min="0" step="0.5" value="16"></label>
+<label>Petrol price change per year (%)<input id="gP" type="number" step="1" value="0"></label>
+<label>Electricity price change per year (%)<input id="gE" type="number" step="1" value="0"></label>
+<label>Petrol car servicing per year (₦)<input id="sP" type="number" min="0" step="10000" placeholder="0"></label>
+<label>BYD servicing per year (₦)<input id="sE" type="number" min="0" step="10000" placeholder="0"></label>
+<label>BYD price (₦, from your quote)<input id="prE" type="number" min="0" step="100000" placeholder="Optional"></label>
+<label>Petrol car price (₦)<input id="prP" type="number" min="0" step="100000" placeholder="Optional"></label>
+<label>Years of ownership<select id="yrs"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label>
+<p class="cap">Fuel economy and electricity use are typical assumptions. Ask BYD Nigeria for verified consumption for your model. Add both prices to see when the BYD pays for itself.</p>
+</div>
+<div class="calc-out" aria-live="polite">
+<p class="cap" id="rLabel"></p><p class="big" id="rTotal"></p><dl id="rList"></dl>
+<table class="scen"><caption>If the petrol price changes</caption><thead><tr><th>Petrol price</th><th>Saving per year</th><th>Over <span id="rY"></span> years</th></tr></thead><tbody id="rScen"></tbody></table>
+<p class="cap">Estimates from the figures you enter, not an official quote. <a href="#contact">Ask BYD Nigeria</a> for verified prices.</p>
+</div>
+</div>
+</div>
+</div></section>
+<section id="build" class="lt"><div class="wrap">
+<h2>Build your BYD</h2><p class="lead">Choose a model, colour, wheels and interior. Previews are illustrative. Finishes and options vary by market and trim.</p>
+<div class="cfg">
+<div class="stage"><div class="view"><button class="opt" type="button" data-view="ext">Exterior</button><button class="opt" type="button" data-view="int">Interior</button></div><div id="prev" aria-live="polite"></div><p class="cap" id="pnote" style="margin-top:.7rem"></p></div>
+<div><div id="steps"></div><div class="sum">
+<h3>Your build: <span id="sName"></span></h3><dl id="sList"></dl>
+<p class="cap" style="margin-top:.8rem">Estimated price: quote on request. Verified Naira (₦) pricing will be added once supplied by BYD Nigeria.</p>
+<div class="cta"><a id="sQuote" class="btn" href="#contact">Request a Quote</a><button id="reset" class="btn ghost" type="button">Reset</button></div>
+<p class="cap" style="margin-top:.8rem">No email app? <a id="sQuoteG" target="_blank" rel="noopener" href="#contact">Send via Gmail</a></p>
+</div></div>
+</div>
+</div></section>
+<section id="charging"><div class="wrap">
+<h2>Charging in Nigeria</h2><p class="lead">Electric driving fits around your day. Here is how charging works, and where to ask for help.</p>
+<div class="grid3">
+<article><h3>Home charging</h3><p>Most charging happens where the car is parked overnight. A qualified electrician can advise on a wall-box or compatible socket for your model.</p></article>
+<article><h3>Public charging</h3><p>Nigeria’s public charging network is still developing. Use the locator below and confirm availability before you travel.</p></article>
+<article><h3>Charging guidance</h3><p>Charging time depends on the battery, the charger and your power supply. Ask BYD Nigeria about your model.</p></article>
+</div>
+<div class="loc"><div><h3>Charging station locator</h3>
+<input id="q" type="search" placeholder="Search by area, e.g. Kado" aria-label="Search locations">
+<ul id="locs"><li data-s="byd nigeria service centre charging information point kado abuja shema fuel station celina ayom crescent"><strong>BYD Nigeria Service Centre</strong><span>Service and charging information point</span><address data-addr></address><em>Contact BYD Nigeria to confirm charging availability.</em><a data-email href="#contact"></a></li></ul>
+<p id="none" class="cap" hidden>No matching location yet. More locations will be added once confirmed.</p>
+</div><iframe class="map" data-map title="Map of BYD Nigeria, Kado, Abuja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<h3>Charging FAQs</h3><div class="faq">
+<details><summary>How long does charging take?</summary><p>It depends on the battery size, the charger and your power source. BYD Nigeria can confirm times for your model.</p></details>
+<details><summary>Can I charge at home?</summary><p>Usually yes, with a wall-box or compatible socket fitted by a qualified electrician.</p></details>
+<details><summary>What about power cuts?</summary><p>Plan charging around your supply, and ask about backup or solar options if your power is unreliable.</p></details>
+<details><summary>Where are public chargers?</summary><p>The network is still growing. Locations will appear in the locator once confirmed.</p></details>
+</div>
+</div></section>
+<section id="service" class="lt"><div class="wrap split">
+<div><h2>Service &amp; support</h2><p class="lead"><strong>BYD Nigeria Service Centre</strong><br><span data-addr></span></p>
+<ul class="tick"><li>Vehicle maintenance</li><li>Technical support</li><li>Warranty enquiries</li><li>Parts enquiries</li><li>Customer assistance</li></ul></div>
+<form class="form" data-subject="Service appointment enquiry" novalidate>
+<h3>Book a service appointment</h3>
+<label>Full name<input name="Full name" required autocomplete="name"></label>
+<label>Email<input name="Email" type="email" required autocomplete="email"></label>
+<label>Phone number<input name="Phone" type="tel" required pattern="(\+234|0)[0-9]{10}" title="Use a Nigerian number, such as 08012345678 or +2348012345678" autocomplete="tel"></label>
+<label>Vehicle model<select name="Vehicle model" required><option value="">Select a model</option><option>BYD SEAL</option><option>BYD DOLPHIN</option><option>BYD TI7 DMP</option></select></label>
+<label>Preferred date<input name="Preferred date" type="date" required></label>
+<label>Enquiry details<textarea name="Details" rows="4" required minlength="10"></textarea></label>
+<button class="btn" type="submit">Prepare enquiry email</button><p class="msg" role="status"></p>
+</form></div></section>
+<section id="about"><div class="wrap narrow"><h2>About BYD Nigeria</h2>
+<p>BYD is a global leader in new-energy vehicles and battery technology. Its Blade Battery and e-Platform 3.0 show how engineering can make electric driving safer, more efficient and more enjoyable.</p>
+<p>Nigeria has busy cities, long roads and fast-growing demand for smarter transport. Electric mobility offers lower running costs, quieter journeys and a path to cleaner air.</p>
+<p>This concept website imagines how BYD’s electric vehicles could be presented to Nigerian drivers.</p>
+</div></section>
+<section id="contact" class="lt"><div class="wrap split">
+<div><h2>Contact us</h2><p class="lead">Email: <a data-email href="#contact"></a><br><span data-addr></span></p>
+<ul class="tick"><li>Sales enquiries</li><li>Service enquiries</li><li>Partnership enquiries</li></ul>
+<iframe class="map" data-map title="Location map for BYD Nigeria, Kado, Abuja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<form class="form" data-subject="BYD Nigeria enquiry" novalidate>
+<h3>Send an enquiry</h3><label>Full name<input name="Full name" required autocomplete="name"></label>
+<label>Email<input name="Email" type="email" required autocomplete="email"></label>
+<label>Enquiry type<select name="Enquiry type" required><option value="">Select a type</option><option>Sales</option><option>Service</option><option>Partnership</option></select></label>
+<label>Message<textarea name="Message" rows="5" required minlength="10"></textarea></label>
+<button class="btn" type="submit">Prepare enquiry email</button><p class="msg" role="status"></p>
+</form></div></section>
+<section class="final"><div class="wrap"><h2>Ready to drive electric?</h2><p class="lead">Explore the range, build your BYD and talk to the team in Abuja.</p>
+<div class="cta"><a class="btn" href="#build">Build Your BYD</a><a class="btn ghost" href="#contact">Request a Quote</a></div></div></section>
+</main>
+<footer><div class="wrap"><span class="logo"><img src="byd-full-256.webp" alt="BYD" onerror="this.replaceWith('BYD')"></span>
+<p><a data-email href="#contact"></a><br><span data-addr></span></p>
+<p class="cap">Concept demonstration. Images are illustrative, and specifications, options and prices are to be confirmed by BYD Nigeria. BYD and the BYD logo are trademarks of their owner.</p>
+</div></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const MAIL='BYDNigeria@gmail.com',ADDR='No. 3 Celina Ayom Crescent, Kado, Abuja (opposite Shema Fuel Station)';
+const ngn=n=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',minimumFractionDigits:0,maximumFractionDigits:0}).format(n);
+$$('[data-addr]').forEach(e=>e.textContent=ADDR);
+$$('[data-email]').forEach(e=>{e.textContent=MAIL;e.href='mailto:'+MAIL});
+$$('[data-map]').forEach(f=>f.src='https://www.google.com/maps?q='+encodeURIComponent('Celina Ayom Crescent, Kado, Abuja')+'&output=embed');
+const HERO='M0 110V76l70-12 60 18 80-30 70 26 90-4V40h14v36h60V52h22v26l70-20 80 16 70-36 90 40 60-10 80 18 90-22 60 12v52Z';
+const M={
+ seal:{n:'BYD SEAL',t:'Electric sedan',d:'A low, refined sedan for drivers who want a quiet cabin and no petrol stops.',wx:[135,455],wy:150,wr:34,cl:6,b:'M42 152C40 134 46 124 68 120L146 112C186 100 226 64 292 60C322 58 352 60 372 64C402 72 424 90 438 100L520 112C548 116 562 126 566 142L566 152Z',g:'M178 110C210 84 246 68 292 66C322 65 350 67 368 70C394 77 412 91 424 102Z',h:'238 108L268 66L288 66L258 108Z',d:'M300 104L306 146M216 110L210 146',p:'M298 67L303 106',bl:'M74 130C200 122 340 120 524 126',f:'M540 120L563 127L561 133L538 128Z',t:'M44 128L66 124L65 132L44 136Z'},
+ dolphin:{n:'BYD DOLPHIN',t:'Electric hatchback',d:'A compact car that is easy to park and made for daily city driving.',wx:[150,432],wy:150,wr:33,cl:6,b:'M64 152C60 132 62 118 78 112L118 106C128 84 150 66 196 60L340 58C374 60 400 78 420 98L500 110C530 114 546 124 548 142L548 152Z',g:'M134 104C144 84 162 70 198 66L338 64C366 66 388 80 404 102Z',h:'210 104L240 66L262 66L232 104Z',d:'M272 100L277 146M200 104L194 146',p:'M270 65L274 102',bl:'M80 128C200 122 340 120 520 126',f:'M520 120L544 127L542 133L518 128Z',t:'M64 124L80 120L82 134L64 138Z'},
+ ti7:{n:'BYD TI7 DMP',t:'Plug-in hybrid SUV',d:'Run on electricity for daily trips and use petrol for long journeys out of town.',wx:[140,462],wy:146,wr:37,cl:16,b:'M40 150L40 118C40 106 48 100 62 98L96 90C100 62 112 46 138 42L376 42C402 44 420 60 436 86L520 106C548 112 562 122 566 138L566 150Z',g:'M112 88C116 64 126 52 144 50L372 50C390 52 404 66 416 88Z',h:'214 88L248 50L270 50L236 88Z',d:'M276 90L281 140M184 90L178 140M142 40L372 40',p:'M274 50L279 90M180 50L184 90',bl:'M60 108C200 98 340 96 520 108',f:'M538 108L564 116L562 124L536 118Z',t:'M41 106L51 104L51 126L41 128Z'}
+};
+const COL={Black:'#171b20',White:'#eef0f1',Grey:'#8b949a',Blue:'#1f4f94',Red:'#b3122a'},CC={seal:'Blue',dolphin:'Red',ti7:'Grey'},INT={Black:'#2a3037','Light grey':'#aeb6bb',Tan:'#a98a66'};
+let U=0;
+const mix=(h,t,a)=>{const n=parseInt(h.slice(1),16),T=t?255:0,f=v=>Math.round(v+(T-v)*a).toString(16).padStart(2,'0');return '#'+f(n>>16)+f(n>>8&255)+f(n&255)};
+const wheel=(x,y,r,s)=>{const sp=s=='Sport',k=sp?10:5,a=[...Array(k).keys()].map(i=>`<path d="M${x} ${y-r*.12}L${x} ${y-r*.64}" stroke="${sp?'#cfd5da':'#e4e8eb'}" stroke-width="${sp?r*.07:r*.14}" stroke-linecap="round" transform="rotate(${i*360/k} ${x} ${y})"/>`).join('');return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#0f1317"/><circle cx="${x}" cy="${y}" r="${r*.86}" fill="none" stroke="#242b32" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r*.68}" fill="${sp?'#1b2025':'#2a3138'}"/>${sp?`<rect x="${x+r*.12}" y="${y-r*.55}" width="${r*.3}" height="${r*.22}" rx="2" fill="#d6001c"/>`:''}${a}<circle cx="${x}" cy="${y}" r="${r*.13}" fill="#aeb6bc"/></g>`};
+const car=(k,c,w)=>{const m=M[k],u=++U,[x1,x2]=m.wx,y=m.wy,r=m.wr,b=COL[c];return `<svg viewBox="0 0 600 220" role="img" aria-label="${m.n} in ${c}"><defs><linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(b,1,.28)}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${mix(b,0,.35)}"/></linearGradient><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4d5b"/><stop offset="1" stop-color="#121b23"/></linearGradient><clipPath id="c${u}"><path d="${m.b}"/></clipPath><clipPath id="k${u}"><path d="${m.g}"/></clipPath></defs><ellipse cx="300" cy="${y+r+2}" rx="262" ry="8" fill="rgba(0,0,0,.22)"/><path d="${m.b}" fill="url(#b${u})" stroke="rgba(0,0,0,.4)"/><g clip-path="url(#c${u})"><rect x="0" y="${y-m.cl}" width="600" height="60" fill="rgba(0,0,0,.4)"/><circle cx="${x1}" cy="${y}" r="${r+9}" fill="#080b0e"/><circle cx="${x2}" cy="${y}" r="${r+9}" fill="#080b0e"/></g><path d="${m.g}" fill="url(#g${u})"/><path d="M${m.h}" fill="rgba(255,255,255,.14)" clip-path="url(#k${u})"/><path d="${m.d}" fill="none" stroke="${mix(b,0,.45)}" stroke-width="1.4"/><path d="${m.p}" stroke="${mix(b,0,.1)}" stroke-width="7" fill="none"/><path d="${m.bl}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>${wheel(x1,y,r,w)}${wheel(x2,y,r,w)}<path d="${m.f}" fill="#f4f8ff"/><path d="${m.t}" fill="#e5132f"/></svg>`};
+const cab=i=>{const b=INT[i],d=mix(b,0,.5),l=mix(b,1,.18);return `<svg viewBox="0 0 600 340" role="img" aria-label="Interior in ${i}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2ee"/><stop offset="1" stop-color="#f2f6f8"/></linearGradient><clipPath id="ws"><path d="M104 40H496L548 176H52Z"/></clipPath></defs><rect width="600" height="340" fill="${d}"/><g clip-path="url(#ws)"><rect width="600" height="180" fill="url(#sk)"/><path transform="translate(0 84) scale(.5 .6)" d="${HERO}" fill="#b4c5d1"/><path d="M0 160H600V190H0Z" fill="#3a444c"/><path d="M300 160L270 190M300 160L330 190" stroke="#e8ecee" stroke-width="3"/></g><rect x="280" y="40" width="40" height="14" rx="5" fill="${d}"/><path d="M0 176H600V340H0Z" fill="${b}"/><path d="M0 176H600V196C420 188 180 188 0 196Z" fill="${l}"/><rect x="92" y="204" width="116" height="44" rx="8" fill="#0a0f14"/><path d="M110 236A28 28 0 0 1 166 236" stroke="#5fd0ff" stroke-width="3" fill="none"/><rect x="228" y="200" width="144" height="84" rx="7" fill="#0a0f14" stroke="${l}" stroke-width="3"/><path d="M240 270L270 230L300 252L330 214L360 240" stroke="#2fd4a0" stroke-width="3" fill="none"/><circle cx="300" cy="252" r="4" fill="#d6001c"/><rect x="404" y="206" width="124" height="9" rx="4.5" fill="${d}"/><rect x="404" y="224" width="124" height="9" rx="4.5" fill="${d}"/><ellipse cx="150" cy="270" rx="86" ry="66" fill="none" stroke="${d}" stroke-width="16"/><ellipse cx="150" cy="270" rx="86" ry="66" fill="none" stroke="${l}" stroke-width="2" opacity=".6"/><path d="M64 268H120M180 268H236" stroke="${d}" stroke-width="12" stroke-linecap="round"/><rect x="120" y="252" width="60" height="36" rx="10" fill="${d}"/><path d="M262 340L272 300H328L338 340Z" fill="${d}"/><circle cx="300" cy="312" r="9" fill="${l}"/></svg>`};
+$('#heroCar').innerHTML=car('seal','Blue','Standard');
+$('#cards').innerHTML=Object.keys(M).map(k=>`<article id="v-${k}"><div class="car">${car(k,CC[k],'Standard')}</div><h3>${M[k].n}</h3><p class="car-t">${M[k].t}</p><p>${M[k].d}</p><div class="cta"><a class="btn ghost" href="#build" data-pick="${k}">Configure</a><a class="btn" href="#contact">Request a Quote</a></div></article>`).join('');
+const sm=(x,a,b)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},toHSL=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/((1-Math.abs(2*l-1))||1e-9);h=mx==r?(g-b)/d:mx==g?(b-r)/d+2:(r-g)/d+4;h=((h%6)+6)%6*60}return[h,s,l]},toRGB=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs(h/60%2-1)),m=l-c/2,t=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(h/60)%6];return[(t[0]+m)*255,(t[1]+m)*255,(t[2]+m)*255]};
+function raster(polys,W,H){const m=new Uint8Array(W*H);for(const p of polys){const ys=p.map(q=>q[1]),y0=Math.max(0,Math.floor(Math.min(...ys))),y1=Math.min(H-1,Math.ceil(Math.max(...ys)));for(let y=y0;y<=y1;y++){const xs=[];for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y+.5)!=(b[1]>y+.5))xs.push(a[0]+(y+.5-a[1])*(b[0]-a[0])/(b[1]-a[1]))}xs.sort((u,v)=>u-v);for(let k=0;k+1<xs.length;k+=2)for(let x=Math.max(0,Math.round(xs[k]));x<Math.min(W,Math.round(xs[k+1]));x++)m[y*W+x]=1}}return m}
+const ex=(H,S,A,B,G)=>(s,l)=>[H,S*(1-.85*sm(l,.6,.95)),A+B*Math.pow(l,G)],it=(H,S,T)=>(s,l)=>{const x=Math.min(1,l/.3);return[H,S*(.4+.6*x),T*(.45+.65*x)]};
+const PH={ext:{src:'seal-exterior.webp',crop:[.22,.3,.82,.8],W:1200,H:562,poly:[[[105,322],[108,300],[118,275],[135,248],[160,228],[205,210],[290,190],[345,176],[480,100],[560,78],[660,63],[780,60],[840,68],[930,88],[1000,115],[1040,150],[1085,182],[1108,215],[1113,250],[1110,330],[1100,365],[1070,405],[1040,426],[980,426],[950,405],[900,396],[830,400],[745,406],[700,412],[690,440],[520,449],[300,433],[120,409],[103,380]]],excl:[[[325,278],[360,262],[420,245],[500,236],[545,234],[540,264],[500,290],[470,298],[400,284]],[[350,355],[385,326],[420,333],[497,383],[497,408],[440,400],[380,382]],[[106,316],[124,328],[130,366],[110,374]],[[148,338],[272,344],[270,397],[150,394]],[[590,284],[610,268],[640,262],[668,285],[688,335],[701,392],[698,425],[680,470],[650,492],[610,498],[570,490],[552,455],[545,410],[557,350],[572,312]],[[1027,267],[1045,262],[1068,272],[1086,300],[1093,335],[1090,375],[1082,400],[1065,420],[1040,427],[1018,416],[1008,392],[1011,355],[1015,312]],[[787,80],[858,80],[860,172],[722,172],[746,138],[767,108]],[[876,80],[930,90],[976,110],[1004,140],[1034,168],[940,174],[878,174]],[[345,178],[480,104],[560,80],[655,66],[742,62],[777,74],[757,90],[727,117],[700,150],[690,172],[600,190],[480,190]],[[696,230],[724,236],[727,284],[704,287]]],incl:[[[762,160],[765,147],[780,138],[797,137],[820,145],[837,157],[838,165],[823,172],[790,174],[763,168]]],wt:(h,s,l)=>{const hw=sm(h,190,200)*(1-sm(h,230,240));return sm(l,.1,.22)*(1-(1-hw)*sm(s,.08,.18))},fx:{Red:ex(351,.82,0,.95,1),Black:ex(220,.05,.03,.55,2.2),White:ex(210,.04,.42,.58,.7),Grey:ex(210,.05,.06,.8,1)}},int:{src:'seal-interior.jpeg',crop:[0,0,1,1],W:900,H:900,poly:[[[0,715],[190,715],[330,725],[335,900],[0,900]],[[332,745],[345,705],[395,676],[480,672],[527,688],[548,735],[560,900],[310,900]],[[555,720],[900,715],[900,900],[560,900],[550,740]]],wt:(h,s,l)=>1-sm(l,.3,.45),fx:{'Light grey':it(210,.04,.6),Tan:it(33,.3,.5)}}};
+function prep(c,data){const n=c.W*c.H,b=raster(c.poly,c.W,c.H),e=raster(c.excl||[],c.W,c.H),m=raster(c.incl||[],c.W,c.H),I=[],Wt=[],S=[],L=[];for(let i=0;i<n;i++){const k=Math.min(1,b[i]*(1-e[i])+m[i]);if(!k)continue;const[h,s,l]=toHSL(data[i*4],data[i*4+1],data[i*4+2]),w=k*c.wt(h,s,l);if(w>.004){I.push(i);Wt.push(w);S.push(s);L.push(l)}}c.I=Int32Array.from(I);c.Wt=Float32Array.from(Wt);c.S=Float32Array.from(S);c.L=Float32Array.from(L);c.base=data}
+function tint(c,name){const f=c.fx[name],o=new Uint8ClampedArray(c.base);if(!f)return o;for(let k=0;k<c.I.length;k++){const i=c.I[k]*4,w=c.Wt[k],q=f(c.S[k],c.L[k]),r=toRGB(q[0],Math.min(1,Math.max(0,q[1])),Math.min(1,Math.max(0,q[2])));for(let j=0;j<3;j++)o[i+j]=o[i+j]*(1-w)+r[j]*w}return o}
+function loadPhoto(k){const c=PH[k];return c.p||(c.p=new Promise((ok,no)=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=c.W;cv.height=c.H;const x=cv.getContext('2d',{willReadFrequently:true}),w=im.naturalWidth,h=im.naturalHeight,r=c.crop;x.drawImage(im,r[0]*w,r[1]*h,(r[2]-r[0])*w,(r[3]-r[1])*h,0,0,c.W,c.H);prep(c,x.getImageData(0,0,c.W,c.H).data);ok(c)}catch(err){no(err)}};im.onerror=no;im.src=c.src}))}
+function showPhoto(k,name){const cv=$('#prev canvas');loadPhoto(k).then(c=>{if(!cv.isConnected)return;cv.width=c.W;cv.height=c.H;cv.getContext('2d').putImageData(new ImageData(tint(c,name),c.W,c.H),0,0);$('#pnote').textContent='Photo of the real BYD Seal. Colour changes are a digital preview.'}).catch(()=>{if(cv.isConnected)$('#prev').innerHTML=k=='ext'?car('seal',S.c,'Standard'):cab(S.i)})}
+const probe=new Image();probe.onload=()=>{$('#heroCar').innerHTML='<div class="pw"></div>';$('#v-seal .car').innerHTML='<div class="pw"></div>'};probe.src=PH.ext.src;
+const n=id=>Math.max(0,parseFloat($('#'+id).value)||0);
+function calc(){const y=+$('#yrs').value,km=n('kmM')*12,eP=n('eP')||1,gP=n('gP')/100,gE=n('gE')/100,p=(price,yr)=>km/eP*price*Math.pow(1+gP,yr)+n('sP'),e=yr=>km*n('eE')/100*n('pElec')*Math.pow(1+gE,yr)+n('sE'),tot=price=>{let s=0;for(let i=0;i<y;i++)s+=p(price,i)-e(i);return s},base=n('pPetrol'),first=p(base,0)-e(0),all=tot(base);$('#rLabel').textContent=all>=0?'Estimated saving over '+y+(y>1?' years':' year'):'The BYD would cost more over '+y+(y>1?' years':' year');$('#rTotal').textContent=ngn(Math.abs(all));const rows=[['Petrol car, year 1',ngn(p(base,0))],['BYD, year 1',ngn(e(0))],['Saving, year 1',ngn(first)]];const extra=n('prE')-n('prP');if(n('prE')&&n('prP')){rows.push(['Price difference',ngn(extra)]);rows.push(['Pays for itself',extra<=0?'From day one':first>0?(extra/first).toFixed(1)+' years (at year 1 savings)':'Not with these figures'])}$('#rList').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');$('#rY').textContent=y;$('#rScen').innerHTML=[.8,1,1.25,1.5].map(f=>{const pr=Math.round(base*f);return `<tr><td>${ngn(pr)}</td><td>${ngn(p(pr,0)-e(0))}</td><td>${ngn(tot(pr))}</td></tr>`}).join('')}
+$$('.calc input,.calc select').forEach(i=>i.addEventListener('input',()=>{if(i.id=='pRange')$('#pPetrol').value=i.value;if(i.id=='pPetrol')$('#pRange').value=i.value;calc()}));calc();
+const D={m:'seal',c:'Black',w:'Standard',i:'Black',v:'ext'};let S={...D};
+const STEPS=[['m','Model',Object.keys(M),k=>M[k].n],['c','Colour',Object.keys(COL),x=>x],['w','Wheels',['Standard','Sport'],x=>x],['i','Interior',Object.keys(INT),x=>x]];
+function cfg(){$('#steps').innerHTML=STEPS.filter(x=>!(x[0]=='w'&&S.m=='seal')).map(([f,l,o,t])=>`<div class="step"><h4>${l}</h4><div>${o.map(v=>`<button class="opt" type="button" data-f="${f}" data-v="${v}" aria-pressed="${S[f]==v}">${f=='c'?'<i class="sw" style="background:'+COL[v]+'"></i>':''}${t(v)}</button>`).join('')}</div></div>`).join('');$$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',S.v==b.dataset.view));if(S.m=='seal'){$('#prev').innerHTML='<canvas role="img" aria-label="BYD SEAL '+(S.v=='ext'?'exterior in '+S.c:'interior in '+S.i)+'"></canvas>';$('#pnote').textContent='';showPhoto(S.v,S.v=='ext'?S.c:S.i)}else{$('#prev').innerHTML=S.v=='ext'?car(S.m,S.c,S.w):cab(S.i);$('#pnote').textContent=''}$('#sName').textContent=M[S.m].n;const rows=[['Model',M[S.m].n],['Colour',S.c],...(S.m=='seal'?[]:[['Wheels',S.w]]),['Interior',S.i]];$('#sList').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');const s='Quote request: '+M[S.m].n,b='Hello BYD Nigeria,\n\nPlease send me a quote for this build:\n'+rows.map(r=>r.join(': ')).join('\n')+'\n\nName:\nPhone:',q=encodeURIComponent;$('#sQuote').href='mailto:'+MAIL+'?subject='+q(s)+'&body='+q(b);$('#sQuoteG').href='https://mail.google.com/mail/?view=cm&fs=1&to='+MAIL+'&su='+q(s)+'&body='+q(b)}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S[b.dataset.f]=b.dataset.v;cfg()}});
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.v=b.dataset.view;cfg()}));
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{S.m=a.dataset.pick;cfg()}));
+$('#reset').addEventListener('click',()=>{S={...D};cfg()});cfg();
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let any=false;$$('#locs li').forEach(li=>{const m=li.dataset.s.includes(q);li.hidden=!m;any=any||m});$('#none').hidden=any});
+$$('.form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=$('.msg',f);if(!f.checkValidity()){f.reportValidity();m.textContent='Please complete the highlighted fields.';return}const b=[...new FormData(f)].map(([k,v])=>k+': '+v).join('\n'),s=f.dataset.subject,q=encodeURIComponent;m.innerHTML='Your enquiry is ready. <a href="mailto:'+MAIL+'?subject='+q(s)+'&amp;body='+q(b)+'">Open in your email app</a> or <a target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to='+MAIL+'&amp;su='+q(s)+'&amp;body='+q(b)+'">open in Gmail</a>, then press send.'}));
+const hd=$('#hdr'),bg=$('#burger');bg.addEventListener('click',()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});$$('nav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
+</script>
+</body>
+</html>
